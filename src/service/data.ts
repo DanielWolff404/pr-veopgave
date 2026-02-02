@@ -12,8 +12,12 @@ export type Names = {
 
 
 export const getData = async (): Promise<Names[]> => {
-
-    const res = await fetch('http://localhost:3000/api/supa');
+    // Use relative URL for production compatibility
+    const baseUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://avanceret-frontend.vercel.app'
+        : 'http://localhost:3000';
+    
+    const res = await fetch(`${baseUrl}/api/supa`);
 
     if(!res.ok){
         throw new Error('Failed to fetch data');
@@ -25,12 +29,17 @@ export const getData = async (): Promise<Names[]> => {
 
 export const getQueryData = async (id: string | null )=> {
 
-
-    if (id ) {
-        throw new Error('Invalid ID');
+    // Fix: Should check if id is null, not if id exists
+    if (!id) {
+        throw new Error('Invalid ID - ID is required');
     }
 
-    const res = await fetch(`api/supa/${id}`, {cache: 'no-store'});
+    // Use relative URL for production compatibility  
+    const baseUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://avanceret-frontend.vercel.app'
+        : 'http://localhost:3000';
+
+    const res = await fetch(`${baseUrl}/api/supa/${id}`, {cache: 'no-store'});
 
     if(!res.ok){ throw new Error('Failed to fetch data');};
     
