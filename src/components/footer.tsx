@@ -7,6 +7,8 @@ import TextArea from './TextArea';
 import TextFields from './TextFields';
 
 const Footer = () => {
+
+    
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpenModal = (type: string) => {

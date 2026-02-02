@@ -50,117 +50,91 @@ useEffect(() => {
 
 
   return (
-    <>
-
-    <nav className="p-5 bg-gray-200 flex justify-between items-center">
-      {
-        myuser && (
-
-          <div className="flex justify-end">
-            <div>
-              <span className="mr-4">Welcome, {myuser.email}</span>
-              <button 
-                onClick={handleSignOut}
-                className="bg-red-500 text-white px-4 py-2 rounded"
-              >
-                Sign Out
-              </button>
-
-
-
-            </div>
-
-          </div>
-
-        )
-      }
-
-    </nav>
-
-    <section className="min-h-screen bg-gray-100 p-8">
-      {
-        myuser ? (
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h1 className="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
-                  <h3 className="text-lg font-semibold text-blue-800 mb-2">User Management</h3>
-                  <p className="text-blue-600">Manage users and permissions</p>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/assets/alien_bg_red.jpg)' }}
+      />
+      
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/80" />
+      
+      {/* Content */}
+      <div className="relative z-10">
+        <nav className="p-6 bg-black/60 backdrop-blur-md border-b-2 border-red-500/30 flex justify-between items-center">
+          {
+            myuser && (
+              <div className="flex justify-between w-full items-center">
+                <div>
+                  <h1 className="text-2xl font-bold text-red-400 font-mono tracking-wider">ALIEN COMMAND CENTER</h1>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <span className="text-red-300 font-mono tracking-wide">
+                    AGENT: <span className="text-orange-400">{myuser.email}</span>
+                  </span>
                   <button 
-                    onClick={() => router.push('/admin/dashboard')}
-                    className="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+                    onClick={handleSignOut}
+                    className="bg-gradient-to-r from-red-600 to-orange-600 text-white px-6 py-2 rounded-lg font-mono tracking-wide border-2 border-red-500 hover:from-red-700 hover:to-orange-700 hover:border-red-400 transition-all duration-300"
                   >
-                    Go to Dashboard
-                  </button>
-                </div>
-
-                <div className="bg-green-50 p-6 rounded-lg border border-green-200">
-                  <h3 className="text-lg font-semibold text-green-800 mb-2">Content Management</h3>
-                  <p className="text-green-600">Edit website content and pages</p>
-                  <button className="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">
-                    Manage Content
-                  </button>
-                </div>
-
-                <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
-                  <h3 className="text-lg font-semibold text-purple-800 mb-2">Settings</h3>
-                  <p className="text-purple-600">Configure system settings</p>
-                  <button className="mt-4 bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition">
-                    Settings
+                    LOGOUT
                   </button>
                 </div>
               </div>
+            )
+          }
+        </nav>
 
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h2 className="text-xl font-semibold text-gray-800 mb-4">Quick Stats</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">24</div>
-                    <div className="text-sm text-gray-600">Total Users</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">156</div>
-                    <div className="text-sm text-gray-600">Page Views</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-purple-600">12</div>
-                    <div className="text-sm text-gray-600">Active Sessions</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-red-600">3</div>
-                    <div className="text-sm text-gray-600">Pending Tasks</div>
+        <section className="min-h-screen p-8">
+          {
+            myuser ? (
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-black/50 backdrop-blur-md border-2 border-red-500/30 rounded-xl shadow-2xl p-8">
+                  <h1 className="text-4xl font-bold text-red-400 mb-8 text-center font-mono tracking-wider">
+                    CLASSIFIED ACCESS GRANTED
+                  </h1>
+                  
+                  {/* Single Dashboard Card */}
+                  <div className="flex justify-center">
+                    <div className="bg-red-900/30 p-8 rounded-xl border-2 border-red-500/50 max-w-md w-full text-center hover:bg-red-900/50 transition-all duration-300 hover:border-red-400 hover:scale-105">
+                      <h3 className="text-2xl font-bold text-red-300 mb-4 font-mono tracking-wide">
+                        DATA MANAGEMENT
+                      </h3>
+                      <p className="text-orange-300 mb-6 font-mono">
+                        Access classified alien encounter files
+                      </p>
+                      <button 
+                        onClick={() => router.push('/admin/dashboard')}
+                        className="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-bold font-mono tracking-wider text-lg hover:from-red-700 hover:to-orange-700 transition-all duration-300 border-2 border-red-500 hover:border-red-400 hover:scale-105 shadow-lg hover:shadow-red-500/25"
+                      >
+                        ENTER DATABASE
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        ) : (
-          <div className="max-w-md mx-auto bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">Admin Login Required</h2>
-            <div className="text-center">
-              <p className="text-gray-600 mb-6">You need to be logged in to access the admin panel.</p>
-              <button 
-                onClick={() => router.push('/login')}
-                className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition font-semibold"
-              >
-                Go to Login
-              </button>
-            </div>
-          </div>
-        )
-      }
-    </section>
-
-
-
-
-     
-
-
-
-    </>
+            ) : (
+              <div className="max-w-md mx-auto bg-black/50 backdrop-blur-md border-2 border-red-500/30 rounded-xl shadow-2xl p-8">
+                <h2 className="text-3xl font-bold text-red-400 mb-6 text-center font-mono tracking-wider">
+                  ACCESS DENIED
+                </h2>
+                <div className="text-center">
+                  <p className="text-red-300 mb-6 font-mono tracking-wide">
+                    CLASSIFIED CLEARANCE REQUIRED
+                  </p>
+                  <button 
+                    onClick={() => router.push('/login')}
+                    className="bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 rounded-lg font-bold font-mono tracking-wider hover:from-red-700 hover:to-orange-700 transition-all duration-300 border-2 border-red-500 hover:border-red-400"
+                  >
+                    REQUEST ACCESS
+                  </button>
+                </div>
+              </div>
+            )
+          }
+        </section>
+      </div>
+    </div>
   )
 }
 
