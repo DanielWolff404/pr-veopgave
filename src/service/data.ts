@@ -1,0 +1,40 @@
+export type Names = {
+    id: number;
+    name: string;
+    lastname: string | null;
+    email: number | null;
+    password: number | null;
+    image: string;
+    paragraph: string;
+    content: string;
+    description: string;
+};
+
+
+export const getData = async (): Promise<Names[]> => {
+
+    const res = await fetch('http://localhost:3000/api/supa');
+
+    if(!res.ok){
+        throw new Error('Failed to fetch data');
+    };
+
+    const json = await res.json();
+    return json.data;
+}
+
+export const getQueryData = async (id: string | null )=> {
+
+
+    if (id ) {
+        throw new Error('Invalid ID');
+    }
+
+    const res = await fetch(`api/supa/${id}`, {cache: 'no-store'});
+
+    if(!res.ok){ throw new Error('Failed to fetch data');};
+    
+    const json = await res.json();
+
+    return json.data;
+}

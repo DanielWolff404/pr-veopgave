@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
+
+
+
 :root {
-  --background: #ffffff;
+  --background: #00000000;
   --foreground: #171717;
+  --hover: #ffffff;
+  --fontColor: #f8f8f8;
+  --activeBG: #BF532c;
+  --activeFont: #f9f8f8;
+  --bottomText: #FFFFFF;
+  --variable: '--font-exo-2';
+  --bg: url('/assets/alien_bg_red.jpg');
+  --bg-Beyond: url('/assets/five.jpg');
+  --bg-Story: url('/assets/two.jpg');
+  --bg-Alien: url('/assets/three.jpg');
+  --bg-Universe: url('/assets/four.jpg');
+  
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+ 
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,9 +32,102 @@
     --foreground: #ededed;
   }
 }
+@text-size mobil {
+  body {
+    font-size: 16px;
+  }
+  contact-form {
+    font-size: 24px;
+  }
+  content-headline-subtitle {
+    font-size: 20px;
+  }
+  content-headline-title {
+    font-size: 40px;
+  }
+  menu {
+    font-size: 25px;
+  }
+
+}
+@text-size desktop {
+  body {
+    font-size: 16px;
+  }
+  contact-form {
+    font-size: 24px;
+  }
+  content-headline-subtitle {
+    font-size: 25px;
+  }
+  content-headline-title {
+    font-size: 25px;
+  }
+  menu {
+    font-size: 16px;
+  }
+
+}
+
+.background-image {
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+ 
+ 
+}
+.beyond-background {
+  background-image: var(--bg-Beyond);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+ 
+}
+.story-background {
+  background-image: var(--bg-Story);
+  background-size: cover;
+  background-position: center;    
+  background-repeat: no-repeat;
+}
+.alien-background {
+  background-image: var(--bg-Alien);
+  background-size: cover;
+  background-position: center;    
+  background-repeat: no-repeat;
+}
+.universe-background {
+  background-image: var(--bg-Universe);
+  background-size: cover;
+  background-position: center;    
+  background-repeat: no-repeat;
+}
+
+
+
+
+.active-background {
+  background-color: var(--activeBG) ;
+  color: var(--bottomText);
+ 
+}
+
+
+
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image: var(--bg);
+  padding-top: 10px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+ 
+ 
+  --fontColor: #f6f1f1;
+  --activeBG: #BF532c;
+  --activeFont: #fcfafa;
+  --variable: '--font-exo-2';
+  
 }
+
