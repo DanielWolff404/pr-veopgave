@@ -37,46 +37,43 @@ const UniversePage = () => {
         {/* Content Section */}
         <div className="flex-1 flex flex-col justify-start px-4 lg:px-8 py-4 lg:py-6 max-h-none lg:max-h-[600px] overflow-y-auto">
           <div className="space-y-4 lg:space-y-6">
-            <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-4 lg:mb-8 text-orange-400 sticky top-0 backdrop-blur-sm py-2 lg:py-4 z-10 text-center lg:text-left">
-              Alien Case Files
-            </h1>
-            
-            <div className="space-y-4 lg:space-y-6">
-              {isLoading ? (
-                <p className="text-white text-center">Loading content...</p>
-              ) : universeData ? (
+            {isLoading ? (
+              <p className="text-white text-center">Loading content...</p>
+            ) : (
+              <div className="space-y-4 lg:space-y-6">
+                <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-4 lg:mb-8 text-orange-400 sticky top-0 backdrop-blur-sm py-2 lg:py-4 z-10 text-center lg:text-left">
+                  {universeData?.paragraph || parsedContent[0]?.headline || "Alien Case Files"}
+                </h1>
+                
                 <div className="space-y-4 lg:space-y-6">
-                  {/* Display paragraph as subtitle if it exists */}
-                  {universeData.paragraph && (
-                    <h2 className="text-lg md:text-xl lg:text-2xl text-yellow-400 mb-4 lg:mb-6 leading-relaxed font-light text-center lg:text-left">
-                      {universeData.paragraph}
-                    </h2>
-                  )}
-                  
-                  {/* Display content items */}
-                  {parsedContent.map((item, index) => (
-                    <div key={index} className="space-y-3 lg:space-y-4">
-                      <h3 className="text-lg md:text-xl font-semibold text-orange-400 text-center lg:text-left">
-                        {item.headline}
-                      </h3>
-                      <div 
-                        className="text-white leading-relaxed text-base lg:text-lg text-left"
-                        dangerouslySetInnerHTML={{ __html: item.text }}
-                      />
+                  {universeData ? (
+                    <div className="space-y-4 lg:space-y-6">
+                      {/* Display content items */}
+                      {parsedContent.map((item, index) => (
+                        <div key={index} className="space-y-3 lg:space-y-4">
+                          <h3 className="text-lg md:text-xl font-semibold text-yellow-400 text-center lg:text-left">
+                            {item.headline}
+                          </h3>
+                          <div 
+                            className="text-white leading-relaxed text-base lg:text-lg text-left"
+                            dangerouslySetInnerHTML={{ __html: item.text }}
+                          />
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  ) : (
+                    <div className="space-y-3 lg:space-y-4 text-center lg:text-left">
+                      <h2 className="text-lg md:text-xl lg:text-2xl text-yellow-400 mb-4 lg:mb-6 leading-relaxed font-light">
+                        Explore the vastness of space, galaxies, stars, and the infinite possibilities that await in the cosmic expanse of our universe.
+                      </h2>
+                      <p className="text-base lg:text-xl text-white leading-relaxed">
+                        The universe contains billions of galaxies, each with billions of stars. Every point of light in the night sky represents an entire world of possibilities.
+                      </p>
+                    </div>
+                  )}
                 </div>
-              ) : (
-                <div className="space-y-3 lg:space-y-4 text-center lg:text-left">
-                  <h2 className="text-lg md:text-xl lg:text-2xl text-yellow-400 mb-4 lg:mb-6 leading-relaxed font-light">
-                    Explore the vastness of space, galaxies, stars, and the infinite possibilities that await in the cosmic expanse of our universe.
-                  </h2>
-                  <p className="text-base lg:text-xl text-white leading-relaxed">
-                    The universe contains billions of galaxies, each with billions of stars. Every point of light in the night sky represents an entire world of possibilities.
-                  </p>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
