@@ -5,6 +5,7 @@ import { getData } from "@/service/data";
 import { useQuery } from "@tanstack/react-query";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
+import Greeting from "@/components/Greeting";
 
 const page = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -109,20 +110,25 @@ const page = () => {
           Your browser does not support the video tag.
         </video>
       </div>
+      <div className="absolute top-1/4 left-1/4 z-30">
+        <Greeting />
+      </div>
 
-      {/* Text Content */}
-      <h1
-        ref={h1Ref}
-        className="absolute z-20 text-6xl md:text-8xl font-bold text-white drop-shadow-2xl text-left top-1/2 left-1/4 transform -translate-y-1/2"
-      >
-        Modal closed...
-      </h1>
-      <h2
-        ref={h2Ref}
-        className="absolute z-20 text-4xl md:text-6xl font-light text-white drop-shadow-2xl text-left top-1/2 left-1/4 transform -translate-y-1/2 mt-20"
-      >
-        The Alien stays
-      </h2>
+      {/* Text Overlays */}
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-20">
+        <h1
+          ref={h1Ref}
+          className="absolute z-20 text-6xl md:text-8xl font-bold text-white drop-shadow-2xl text-left top-1/2 left-1/4 transform -translate-y-1/2"
+        >
+          Modal closed...
+        </h1>
+        <h2
+          ref={h2Ref}
+          className="absolute z-20 text-4xl md:text-6xl font-light text-white drop-shadow-2xl text-left top-1/2 left-1/4 transform -translate-y-1/2 mt-20"
+        >
+          The Alien stays
+        </h2>
+      </div>
 
       {/* Beyond Content - Shows after intro sequence */}
       <div
@@ -134,7 +140,7 @@ const page = () => {
           <div className="beyond-background rounded-xl p-6 min-h-[600px] w-2/5 shadow-2xl border border-white/10">
             {/* Background image container */}
           </div>
-          
+
           {/* Content Section */}
           <div className="flex-1 flex flex-col justify-center px-8 py-6">
             <div className="space-y-6">
@@ -142,14 +148,15 @@ const page = () => {
                 Beyond the Stars
               </h1>
               <p className="text-2xl text-gray-200 mb-6 leading-relaxed font-light">
-                Explore the mysteries that lie beyond our known universe. Discover new worlds, new civilizations, and new possibilities that await in the infinite cosmos.
+                Explore the mysteries that lie beyond our known universe. Discover
+                new worlds, new civilizations, and new possibilities that await in
+                the infinite cosmos.
               </p>
               <p className="text-xl text-gray-300 leading-relaxed">
-                Journey with us through uncharted territories of space, where the impossible becomes possible and the unknown beckons with endless wonder.
+                Journey with us through uncharted territories of space, where the
+                impossible becomes possible and the unknown beckons with endless
+                wonder.
               </p>
-              
-             
-           
             </div>
           </div>
         </div>
